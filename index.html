@@ -37,7 +37,7 @@ ol{padding-left:22px;margin:0 0 12px}li{margin:4px 0}
 <li data-os="intel"><span><b>Mac chip Intel</b><small>macOS 14 trở lên, không có chế độ Chép kỹ</small></span><a href="https://github.com/trangtrong009/v2t/releases/latest/download/V2T-Mac-Intel.dmg">Tải cho Mac Intel</a></li>
 <li data-os="win"><span><b>Windows</b><small>Windows 11, 64-bit</small></span><a href="https://github.com/trangtrong009/v2t/releases/latest/download/V2T-Windows-Setup.exe">Tải cho Windows</a></li>
 </ul>
-<p class="muted" id="version">Bộ cài khoảng 500 MB vì đã kèm sẵn mô hình nhận dạng.</p>
+<p class="muted" id="version">Bộ cài khoảng 500 MB (Windows 770 MB) vì đã kèm sẵn mô hình nhận dạng.</p>
 
 <h2>Mở lần đầu trên Mac</h2>
 <p>V2T chưa đăng ký với Apple nên macOS sẽ chặn ở lần mở đầu tiên.</p>
@@ -52,6 +52,7 @@ ol{padding-left:22px;margin:0 0 12px}li{margin:4px 0}
 
 <h2>Cập nhật</h2>
 <p>Không cần quay lại trang này. Khi có bản mới, góc trên bên phải của V2T hiện nút Cập nhật. Bấm một lần, V2T tự tải, cài và mở lại, giữ nguyên bản chép đang có.</p>
+<p>Mỗi lần cập nhật tải lại cả bộ cài. Trên Mac, sau khi cập nhật có thể phải cho phép micro lại.</p>
 <p>V2T chỉ kết nối mạng để hỏi số phiên bản mới và tải những gì bạn bấm tải.</p>
 
 <p class="muted" style="margin-top:44px"><a href="https://github.com/trangtrong009/v2t/releases">Các bản đã phát hành và mã kiểm tra SHA-256</a>. V2T dùng Gipformer 1.5, Whisper, sherpa-onnx, CAM++, llama.cpp và Cohere Transcribe 2 theo giấy phép của từng dự án.</p>
@@ -68,7 +69,7 @@ fetch("https://api.github.com/repos/trangtrong009/v2t/releases/latest").then(r=>
  if(!r)return;
  const has=n=>r.assets.some(a=>a.name===n);
  document.querySelectorAll(".get li").forEach(li=>{if(!has(li.querySelector("a").href.split("/").pop()))li.remove()});
- document.getElementById("version").textContent=`Phiên bản ${r.tag_name.slice(1)}, ngày ${new Date(r.published_at).toLocaleDateString("vi-VN")}. Bộ cài khoảng 500 MB vì đã kèm sẵn mô hình nhận dạng.`;
+ document.getElementById("version").textContent=`Phiên bản ${r.tag_name.slice(1)}, ngày ${new Date(r.published_at).toLocaleDateString("vi-VN")}. Bộ cài khoảng 500 MB (Windows 770 MB) vì đã kèm sẵn mô hình nhận dạng.`;
 }).catch(()=>{});
 </script>
 </body>
