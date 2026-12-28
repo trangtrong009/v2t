@@ -36,6 +36,7 @@ ol{padding-left:22px;margin:0 0 12px}li{margin:4px 0}
 <li data-os="mac"><span><b>Mac chip Apple</b><small>M1 trở lên, macOS 14 trở lên</small></span><a href="https://github.com/trangtrong009/v2t/releases/latest/download/V2T-Mac-AppleSilicon.dmg">Tải cho Mac Apple</a></li>
 <li data-os="intel"><span><b>Mac chip Intel</b><small>macOS 14 trở lên, không có chế độ Chép kỹ</small></span><a href="https://github.com/trangtrong009/v2t/releases/latest/download/V2T-Mac-Intel.dmg">Tải cho Mac Intel</a></li>
 <li data-os="win"><span><b>Windows</b><small>Windows 11, 64-bit</small></span><a href="https://github.com/trangtrong009/v2t/releases/latest/download/V2T-Windows-Setup.exe">Tải cho Windows</a></li>
+<li data-os="android"><span><b>Android</b><small>Android 10 trở lên, chip 64-bit, không có chế độ Chép kỹ và Âm thanh của máy</small></span><a href="https://github.com/trangtrong009/v2t/releases/latest/download/V2T-Android.apk">Tải cho Android</a></li>
 </ul>
 <p class="muted" id="version">Bộ cài khoảng 500 MB (Windows 770 MB) vì đã kèm sẵn mô hình nhận dạng.</p>
 
@@ -50,16 +51,25 @@ ol{padding-left:22px;margin:0 0 12px}li{margin:4px 0}
 <h2>Mở lần đầu trên Windows</h2>
 <p>Windows có thể hiện bảng SmartScreen vì V2T chưa có chứng chỉ nhà phát hành. Bấm More info, rồi Run anyway.</p>
 
+<h2>Cài lần đầu trên Android</h2>
+<p>V2T không có trên Google Play nên điện thoại sẽ hỏi lại vài lần.</p>
+<ol>
+<li>Tải file APK bằng trình duyệt trên điện thoại rồi mở file đó.</li>
+<li>Nếu máy báo chưa cho cài từ nguồn này, bấm Cài đặt, bật cho phép trình duyệt, rồi quay lại bấm Cài đặt.</li>
+<li>Nếu Google Play Protect hỏi, bạn có thể cho quét ứng dụng trước khi cài.</li>
+</ol>
+<p>Máy cần còn trống khoảng 1,5 GB. Bản lưu nằm trong thư mục Tải xuống/V2T. Tiếng Việt chạy nhanh trên hầu hết điện thoại; tiếng Anh nặng hơn, cần chip từ khoảng năm 2018 và chữ có thể hiện chậm hơn lời nói.</p>
+
 <h2>Cập nhật</h2>
-<p>Không cần quay lại trang này. Khi có bản mới, góc trên bên phải của V2T hiện nút Cập nhật. Bấm một lần, V2T tự tải, cài và mở lại, giữ nguyên bản chép đang có.</p>
-<p>Mỗi lần cập nhật tải lại cả bộ cài. Trên Mac, sau khi cập nhật có thể phải cho phép micro lại.</p>
+<p>Không cần quay lại trang này. Khi có bản mới, góc trên bên phải của V2T hiện nút Cập nhật. Bấm một lần, V2T tự tải, cài và mở lại, giữ nguyên bản chép đang có. Trên Android, máy hỏi bạn một lần nữa trước khi cài.</p>
+<p>Mỗi lần cập nhật tải lại cả bộ cài.</p>
 <p>V2T chỉ kết nối mạng để hỏi số phiên bản mới và tải những gì bạn bấm tải.</p>
 
 <p class="muted" style="margin-top:44px"><a href="https://github.com/trangtrong009/v2t/releases">Các bản đã phát hành và mã kiểm tra SHA-256</a>. V2T dùng Gipformer 1.5, Whisper, sherpa-onnx, CAM++, llama.cpp và Cohere Transcribe 2 theo giấy phép của từng dự án.</p>
 </main>
 <script>
 const ua=navigator.userAgent;
-const os=/Windows/.test(ua)?"win":/Macintosh/.test(ua)?"mac":"";
+const os=/Android/.test(ua)?"android":/Windows/.test(ua)?"win":/Macintosh/.test(ua)?"mac":"";
 // Browsers on every Mac call themselves Intel, so only the graphics chip can tell.
 let mine=os;
 if(os==="mac")try{const g=document.createElement("canvas").getContext("webgl"),x=g.getExtension("WEBGL_debug_renderer_info");if(x&&/Intel|AMD|Radeon/.test(g.getParameter(x.UNMASKED_RENDERER_WEBGL)))mine="intel"}catch{}
