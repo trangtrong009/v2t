@@ -77,9 +77,10 @@ const row=document.querySelector(`[data-os="${mine}"]`);
 if(row){row.classList.add("mine");row.parentNode.prepend(row)}
 fetch("https://api.github.com/repos/trangtrong009/v2t/releases/latest").then(r=>r.ok?r.json():null).then(r=>{
  if(!r)return;
+ const old=/Bản Android vẫn là (\d+\.\d+\.\d+)/.exec(r.body||"");
  const has=n=>r.assets.some(a=>a.name===n);
  document.querySelectorAll(".get li").forEach(li=>{if(!has(li.querySelector("a").href.split("/").pop()))li.remove()});
- document.getElementById("version").textContent=`Phiên bản ${r.tag_name.slice(1)}, ngày ${new Date(r.published_at).toLocaleDateString("vi-VN")}. Bộ cài khoảng 500 MB (Windows 770 MB) vì đã kèm sẵn mô hình nhận dạng.`;
+ document.getElementById("version").textContent=`Phiên bản ${r.tag_name.slice(1)}, ngày ${new Date(r.published_at).toLocaleDateString("vi-VN")}. Bộ cài khoảng 500 MB (Windows 770 MB) vì đã kèm sẵn mô hình nhận dạng.`+(old?` Bản Android đang là ${old[1]}.`:"");
 }).catch(()=>{});
 </script>
 </body>
